@@ -14,9 +14,13 @@
 */
 void test_validate_my_username()
 {
+    const int uname_len = 8;
+    char username1[uname_len], username2[uname_len];
     /**
      * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
      * config file and my_username() functions are setup properly
      */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+    strcpy(username1, my_username());
+    strcpy(username2, malloc_username_from_conf_file());
+    TEST_ASSERT_TRUE_MESSAGE(strncmp(username1, username2, uname_len) == 0,"Usernames did not match");
 }
